@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Thinkly Tutor | Personalized One-to-One Online Tutoring",
+  <meta name="google-site-verification" content="RZaMqjkx897y3q7Mjab2K5PQk9FjzRfvtRfxBszgyAg" />
   description:
     "Personalized learning, one student at a time. Connect with dedicated online tutors for one-to-one lessons from anywhere in the world.",
   icons: {
