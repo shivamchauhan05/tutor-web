@@ -122,7 +122,7 @@ body {
 .site-button--on-dark { border-color: #aebbd8; background: transparent; }
 .site-button--on-dark:hover { background: #ffffff1a; }
 
-.site-header, .site-footer {
+.site-header {
   --foreground: var(--board-ink);
   --navy: var(--board-ink);
   --muted: var(--board-muted);
@@ -135,7 +135,7 @@ body {
   background: #102630f5;
   backdrop-filter: blur(12px);
 }
-.site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--board-accent); }
+.site-header :focus-visible { outline-color: var(--board-accent); }
 .header-shell {
   position: relative;
   display: flex;
@@ -296,58 +296,7 @@ body {
   .header-dropdown .nav-links--subjects { grid-template-columns: repeat(2, minmax(10rem, 1fr)); }
 }
 
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: linear-gradient(125deg, #0c232aeb, #152e34f2);
-  color: var(--foreground);
-}
-.footer-trial {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .9rem 1.25rem;
-  padding: 1.15rem 1.3rem;
-  border-radius: 1rem;
-  border: 1px solid var(--board-line);
-  background: #1d454b;
-  color: #fff;
-}
-.footer-trial p { max-width: 19rem; font-size: .92rem; line-height: 1.55; }
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .3rem .6rem;
-}
-.footer-links a {
-  display: flex;
-  min-height: 2.3rem;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  padding-block: .2rem;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.4;
-}
-.footer-links a:hover {
-  color: var(--board-mint);
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-.footer-disclosure { border: 1px solid var(--line); border-radius: .7rem; background: var(--background); }
-.footer-disclosure summary { list-style: none; border-radius: .7rem; }
-.footer-disclosure summary::-webkit-details-marker { display: none; }
-.footer-disclosure[open] summary .nav-chevron { transform: translateY(.1rem) rotate(225deg); }
-.footer-bottom { border-top: 1px solid var(--board-line); background: #0a2028b3; color: var(--board-muted); }
-.footer-trial :focus-visible, .footer-bottom :focus-visible, .dark-callout :focus-visible {
-  outline-color: var(--gold);
-}
-@media (min-width: 64rem) {
-  .footer-links { grid-template-columns: 1fr; }
-  .footer-links--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-links a { min-height: 1.8rem; }
-}
+.dark-callout :focus-visible { outline-color: var(--gold); }
 
 .whatsapp-link {
   position: fixed;
@@ -375,7 +324,6 @@ body {
 
 @media (max-width: 48rem) {
   .whatsapp-link { width: 3.1rem; height: 3.1rem; }
-  .footer-bottom > div { padding-right: 4.75rem; }
 }
 
 .eyebrow {
