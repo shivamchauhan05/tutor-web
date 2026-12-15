@@ -1,475 +1,224 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { tutors } from "@/lib/tutors";
+import HomeMotion from "@/components/home-motion";
+import StudyPathPicker from "@/components/study-path-picker";
 import SubjectSymbol from "@/components/learning/subject-symbol";
-import { classLinks, subjectHrefs, subjects } from "@/lib/site-data";
+import { classPath, getSubjectName } from "@/lib/learning/catalog";
+import { classCatalog } from "@/lib/learning/class-directory";
+import { subjectHrefs, subjects } from "@/lib/site-data";
+import { tutors } from "@/lib/tutors";
+import styles from "./home.module.css";
 
-const reasons = [
-  {
-    title: "Personal Attention",
-    description: "Every session focuses entirely on the student's needs.",
-  },
-  {
-    title: "Learn at Your Own Pace",
-    description: "Take the time to understand concepts without pressure.",
-  },
-  {
-    title: "Build Confidence",
-    description: "Feel comfortable asking questions and overcoming challenges.",
-  },
-  {
-    title: "Personalized Approach",
-    description: "Lessons adapt to individual strengths and learning goals.",
-  },
-  {
-    title: "Flexible Timings",
-    description: "Schedule classes around your routine and time zone.",
-  },
-  {
-    title: "Interactive Learning",
-    description: "Engage through live sessions, digital tools, and practice.",
-  },
+const featuredSubjects = [
+  { name: "Mathematics", summary: "Build confidence with numbers, algebra and problem solving.", theme: "lavender" },
+  { name: "Science", summary: "Explore how things work through examples and experiments.", theme: "mint" },
+  { name: "English", summary: "Read closely, write clearly and express ideas with confidence.", theme: "peach" },
+  { name: "Coding & Programming", summary: "Learn to write, test and improve your own programs.", theme: "sky" },
 ];
 
-const gradeLevels = [
-  {
-    level: "Primary School",
-    grades: "Grades 1–5",
-  },
-  {
-    level: "Middle School",
-    grades: "Grades 6–8",
-  },
-  {
-    level: "Secondary School",
-    grades: "Grades 9–10",
-  },
-  {
-    level: "Senior Secondary",
-    grades: "Grades 11–12",
-  },
-  {
-    level: "Higher Education",
-    grades: "Selected subjects and academic support",
-  },
+const otherSubjects = subjects.filter((name) => !featuredSubjects.some((subject) => subject.name === name));
+
+const studyPaths = classCatalog.map((entry) => ({
+  grade: entry.grade,
+  href: classPath(entry),
+  focus: entry.focus,
+  subjects: entry.subjectGroups.flatMap(({ subjects }) => subjects.map(({ slug }) => ({
+    label: getSubjectName(slug),
+    href: classPath(entry, slug),
+  }))),
+}));
+
+const benefits = [
+  { title: "Room to ask questions", detail: "Work through a tricky idea with a tutor who can slow down, try another example or give you time to think." },
+  { title: "Lessons tied to your schoolwork", detail: "Bring a class topic, a recent assignment or an upcoming exam so each session starts with what matters to you." },
+  { title: "A schedule that fits", detail: "Plan online lessons around school, activities and your local time zone." },
 ];
 
 const steps = [
-  {
-    title: "Share Your Requirements",
-    description: "Tell us about your grade, subject, goals, and preferred timings.",
-  },
-  {
-    title: "Find Your Tutor",
-    description: "Get matched with a tutor based on your learning needs.",
-  },
-  {
-    title: "Start Your Classes",
-    description: "Learn through live, personalized online sessions.",
-  },
-  {
-    title: "Grow & Improve",
-    description:
-      "Strengthen your understanding, track progress, and achieve your goals.",
-  },
+  { title: "Share your learning goals", description: "Tell us your class, subject and preferred times." },
+  { title: "Meet your tutor", description: "We match you with a tutor based on what you want to work on." },
+  { title: "Try a live lesson", description: "Bring a school topic or a question to your free trial." },
+  { title: "Build on your progress", description: "Plan what to practise next and set a regular lesson time." },
 ];
 
 const testimonials = [
-  {
-    quote:
-      "The one-to-one sessions helped my child ask questions without hesitation and enjoy learning again.",
-    name: "Parent of a Grade 8 student",
-    detail: "India",
-  },
-  {
-    quote:
-      "My tutor explains concepts at my pace, and I finally feel confident in subjects I used to find difficult.",
-    name: "Student",
-    detail: "Mathematics and Science",
-  },
-  {
-    quote:
-      "We could schedule classes around school and activities, even with the time difference.",
-    name: "Parent",
-    detail: "International student family",
-  },
+  { quote: "The one-to-one sessions helped my child ask questions without hesitation and enjoy learning again.", name: "Parent of a Grade 8 student", detail: "India" },
+  { quote: "My tutor explains concepts at my pace, and I finally feel confident in subjects I used to find difficult.", name: "Student", detail: "Mathematics and Science" },
+  { quote: "We could schedule classes around school and activities, even with the time difference.", name: "Parent", detail: "International student family" },
 ];
 
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="h-4 w-4 shrink-0"
-    >
-      <path d="M10.8 3.3a1 1 0 0 0-1.6 1.4l4.3 5H3a1 1 0 1 0 0 2h10.5l-4.3 5a1 1 0 0 0 1.6 1.4l6-7a1 1 0 0 0 0-1.4l-6-7Z" />
-    </svg>
-  );
-}
-
-function Section({
-  id,
-  className = "",
-  children,
-}: {
-  id?: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className={`scroll-mt-20 py-16 sm:py-20 ${className}`}>
-      {children}
-    </section>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  center = false,
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  center?: boolean;
-}) {
-  return (
-    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className="eyebrow mb-3">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        {title}
-      </h2>
-      {description ? (
-        <p className="mt-5 text-lg leading-8 text-muted">{description}</p>
-      ) : null}
-    </div>
-  );
-}
-
-function PrimaryLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="site-button"
-    >
-      {children}
-      <ArrowIcon />
-    </Link>
-  );
-}
-
-function SecondaryLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="site-button site-button--secondary"
-    >
-      {children}
-    </Link>
-  );
+function Arrow() {
+  return <span aria-hidden="true" className={styles.arrow}>→</span>;
 }
 
 export default function Home() {
   return (
-    <>
-      <section id="top" className="home-hero border-b border-line">
-        <div className="home-hero__inner">
-          <div>
-            <h1>Personalized Online Tutoring <em>for Every Student</em></h1>
-            <p className="mt-6 max-w-md text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              Learn one-to-one with dedicated tutors who understand your goals,
-              support your learning journey, and help you achieve your full
-              potential. Quality education, accessible from anywhere in the world.
+    <div className={styles.home} data-home>
+      <section id="top" className={styles.hero} aria-labelledby="home-title">
+        <div className={`${styles.shell} ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.label}><span className={styles.liveDot} aria-hidden="true" /> Live one-to-one tutoring</p>
+            <h1 id="home-title" className={styles.heroTitle}>Big ideas. <em>Small steps.</em></h1>
+            <p className={styles.heroDescription}>
+              Work with a dedicated tutor who adapts each lesson to your schoolwork, your goals and the way you learn.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <PrimaryLink href="/contact">Book a Free Trial</PrimaryLink>
-              <SecondaryLink href="#subjects">Explore Subjects</SecondaryLink>
+            <div className={styles.actions}>
+              <Link href="/contact#enquiry" className="site-button">Book a free trial <Arrow /></Link>
+              <Link href="#subjects" className="site-button site-button--secondary">Explore subjects</Link>
             </div>
-            <p className="home-hero__notes">
-              Personalized Learning · Expert Tutors · Flexible Scheduling
-            </p>
+            <ul className={styles.heroFacts} aria-label="Tutoring options">
+              <li>Classes 1–12</li>
+              <li>Flexible timings</li>
+              <li>Learn from anywhere</li>
+            </ul>
           </div>
-          <figure>
-            <div className="home-hero__image">
-              <div className="home-hero__photo">
-                <Image
-                  src="/images/online-lesson.webp"
-                  alt="A student greeting an online tutor on a desktop screen"
-                  fill
-                  preload
-                  sizes="(min-width: 1280px) 570px, (min-width: 1024px) 48vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+
+          <div className={styles.heroVisual}>
+            <div className={styles.heroPhoto}>
+              <Image
+                src="/images/study-session-hero.webp"
+                alt="A student working through geometry in a notebook during an online tutoring session"
+                fill
+                preload
+                sizes="(min-width: 1280px) 590px, (min-width: 850px) 49vw, 94vw"
+                className={styles.cover}
+              />
             </div>
-            <figcaption className="mt-3 text-sm leading-6 text-muted">
-              A session built around you — one student, one dedicated tutor.
-            </figcaption>
-          </figure>
+            <Link href="/how-it-works" className={styles.lessonLink}>
+              <span className={styles.lessonIcon} aria-hidden="true">↗</span>
+              <span>See how lessons work</span>
+            </Link>
+          </div>
         </div>
       </section>
 
-        <Section id="subjects" className="subject-directory">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="Subjects"
-              title="Explore What You Want to Learn"
-              description="Discover a wide range of subjects taught through personalized one-to-one online sessions designed around your learning needs."
-            />
-            <div className="mt-8 grid gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
-              {subjects.map((subject) => (
-                <Link
-                  key={subject}
-                  href={subjectHrefs[subject]}
-                  className="browse-card flex min-h-[4.75rem] items-center gap-3 px-3 py-3 text-sm font-semibold sm:px-4"
-                >
-                  <SubjectSymbol name={subject} />
-                  <span className="flex-1">{subject}</span>
-                  <span className="shrink-0 text-brand">
-                    <ArrowIcon />
-                  </span>
-                </Link>
-              ))}
+      <section id="subjects" className={styles.section} aria-labelledby="subjects-title">
+        <div className={styles.shell} data-home-reveal>
+          <div className={styles.sectionRow}>
+            <div>
+              <p className={styles.label}>Subjects</p>
+              <h2 id="subjects-title" className={styles.sectionTitle}>What would you like to learn?</h2>
             </div>
-            <div className="mt-10">
-              <PrimaryLink href="/subjects">View All Subjects</PrimaryLink>
-            </div>
+            <Link href="/subjects" className={styles.textLink}>Browse all subjects <Arrow /></Link>
           </div>
-        </Section>
 
-        <Section id="classes" className="section-paper border-t border-line">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="Classes & Grade Levels"
-              title="Learning for Every Stage"
-              description="Personalized academic support for students at every stage of their educational journey."
-            />
-            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {gradeLevels.map((item) => (
-                <article
-                  key={item.level}
-                  className="surface-card p-6"
-                >
-                  <h3 className="text-xl font-bold text-ink">{item.level}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {item.grades}
-                  </p>
-                </article>
-              ))}
-            </div>
-            <ul aria-label="Classes 1 through 12" className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {classLinks.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="browse-card block px-4 py-3 text-center text-sm font-semibold"
-                  >
-                    {label}
-                  </Link>
+          <div className={styles.subjectGrid}>
+            {featuredSubjects.map(({ name, summary, theme }) => (
+              <Link href={subjectHrefs[name]} className={`${styles.subjectTile} study-hover-card`} data-tone={theme} key={name}>
+                <div className={styles.tileTop}><SubjectSymbol name={name} /><Arrow /></div>
+                <div><h3>{name}</h3><p>{summary}</p></div>
+              </Link>
+            ))}
+          </div>
+          <ul className={styles.subjectLinks} aria-label="More subjects">
+            {otherSubjects.map((name) => <li key={name}><Link href={subjectHrefs[name]}>{name}</Link></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="classes" className={`${styles.section} ${styles.classSection}`} aria-labelledby="classes-title">
+        <div className={`${styles.shell} ${styles.classGrid}`} data-home-reveal>
+          <div className={styles.classIntro}>
+            <p className={styles.label}>Classes 1–12</p>
+            <h2 id="classes-title" className={styles.sectionTitle}>Find the right starting point.</h2>
+            <p>Choose a school year to see the subjects you can explore and what a lesson can cover.</p>
+            <Link href="/classes" className={styles.textLink}>Browse all classes <Arrow /></Link>
+            <p className={styles.higherEducation}>Studying beyond school? <Link href="/contact#enquiry">Ask about higher-education tutoring.</Link></p>
+          </div>
+          <StudyPathPicker paths={studyPaths} />
+        </div>
+      </section>
+
+      <section id="why-one-to-one" className={styles.section} aria-labelledby="benefits-title">
+        <div className={`${styles.shell} ${styles.benefitsGrid}`} data-home-reveal>
+          <div className={styles.benefitsPhoto}>
+            <Image src="/images/home-study.webp" alt="A student using a tablet beside their schoolwork" fill sizes="(min-width: 880px) 44vw, 94vw" className={styles.cover} />
+          </div>
+          <div>
+            <p className={styles.label}>Why one-to-one?</p>
+            <h2 id="benefits-title" className={styles.sectionTitle}>More time for the way you learn.</h2>
+            <ul className={styles.benefits}>
+              {benefits.map(({ title, detail }) => (
+                <li key={title}>
+                  <span aria-hidden="true">✓</span>
+                  <div><h3>{title}</h3><p>{detail}</p></div>
                 </li>
               ))}
             </ul>
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="why-one-to-one" className="border-t border-line">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="Why One-to-One Learning?"
-              title="A Learning Experience Designed Around You"
-              description="Every student is different. One-to-one tutoring allows students to learn at their own pace, ask questions freely, and receive the attention they need to succeed."
-              center
-            />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {reasons.map((reason) => (
-                <article
-                  key={reason.title}
-                  className="surface-card p-6 transition hover:border-gray-300"
-                >
-                  <h3 className="text-lg font-bold text-ink">{reason.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {reason.description}
-                  </p>
-                </article>
-              ))}
+      <section id="how-it-works" className={`${styles.section} ${styles.stepsSection}`} aria-labelledby="steps-title">
+        <div className={styles.shell} data-home-reveal>
+          <div className={styles.sectionRow}>
+            <div><p className={styles.label}>How it works</p><h2 id="steps-title" className={styles.sectionTitle}>From first enquiry to first lesson.</h2></div>
+            <Link href="/how-it-works" className={styles.textLink}>See the full process <Arrow /></Link>
+          </div>
+          <ol className={styles.steps}>
+            {steps.map(({ title, description }, index) => (
+              <li key={title}>
+                <span aria-hidden="true" className={styles.stepNumber}>{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="tutors" className={styles.section} aria-labelledby="tutors-title">
+        <div className={styles.shell} data-home-reveal>
+          <div className={styles.sectionRow}>
+            <div><p className={styles.label}>Tutors</p><h2 id="tutors-title" className={styles.sectionTitle}>Meet the people you could learn with.</h2></div>
+            <Link href="/tutors" className={styles.textLink}>View all tutors <Arrow /></Link>
+          </div>
+          <div className={styles.tutorGrid}>
+            {tutors.map((tutor) => (
+              <article key={tutor.id} className={`${styles.tutorCard} study-hover-card`}>
+                <span className={styles.tutorInitials} aria-hidden="true">{tutor.name.split(" ").map((part) => part[0]).join("")}</span>
+                <p className={styles.tutorSubject}>{tutor.subject}</p>
+                <h3>{tutor.name}</h3>
+                <p>{tutor.qualification}</p>
+                <p>{tutor.experience} of experience</p>
+                <Link href={`/tutors#${tutor.id}`} className={styles.textLink} aria-label={`View ${tutor.name}'s profile`}>View profile <Arrow /></Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" className={`${styles.section} ${styles.voicesSection}`} aria-labelledby="testimonials-title">
+        <div className={styles.shell} data-home-reveal>
+          <p className={styles.label}>Student and parent stories</p>
+          <h2 id="testimonials-title" className={styles.sectionTitle}>What families say about their lessons.</h2>
+          <div className={styles.voices}>
+            {testimonials.map(({ quote, name, detail }) => (
+              <figure className="study-hover-card" key={quote}>
+                <span aria-hidden="true" className={styles.quoteMark}>“</span>
+                <blockquote>{quote}</blockquote>
+                <figcaption><strong>{name}</strong><span>{detail}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="worldwide" className={`${styles.section} ${styles.finalSection}`} aria-labelledby="contact-title">
+        <div className={styles.shell} data-home-reveal>
+          <div id="contact" className={styles.finalCallout}>
+            <div>
+              <h2 id="contact-title">Try a lesson from wherever you learn.</h2>
+              <p>Tell us what you want to work on and when you’re free. We’ll help you plan a one-to-one trial in your local time.</p>
+            </div>
+            <div className={styles.actions}>
+              <Link href="/contact#enquiry" className="site-button">Book a free trial <Arrow /></Link>
+              <Link href="/regions" className="site-button site-button--secondary">Find your region</Link>
             </div>
           </div>
-        </Section>
-
-        <Section id="how-it-works" className="section-blue border-t border-line">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="How It Works"
-              title="Start Learning in 4 Simple Steps"
-              center
-            />
-            <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, index) => (
-                <article key={step.title} className="relative">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">
-                    {index + 1}
-                  </div>
-                  <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                    Step {index + 1}
-                  </p>
-                  <h3 className="mt-2 text-lg font-bold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {step.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Section>
-
-        <Section id="tutors" className="border-t border-line">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="Featured Tutors"
-              title="Meet Your Potential Tutors"
-              description="Learn from dedicated tutors who make complex concepts easier, encourage curiosity, and help you grow with confidence."
-              center
-            />
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {tutors.map((tutor) => (
-                <article
-                  key={tutor.name}
-                  className="overflow-hidden surface-card"
-                >
-                  <div className="p-5">
-                    <span className="subject-symbol mb-4" aria-hidden="true">
-                      {tutor.name.split(" ").map((part) => part[0]).join("")}
-                    </span>
-                    <h3 className="font-bold text-ink">{tutor.name}</h3>
-                    <p className="mt-1 text-sm font-medium text-muted">
-                      {tutor.subject}
-                    </p>
-                    <dl className="mt-4 space-y-2 text-sm">
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-gray-500">Qualification</dt>
-                        <dd className="text-right text-muted">
-                          {tutor.qualification}
-                        </dd>
-                      </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-gray-500">Experience</dt>
-                        <dd className="text-right text-muted">
-                          {tutor.experience}
-                        </dd>
-                      </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-gray-500">Languages</dt>
-                        <dd className="text-right text-muted">
-                          {tutor.languages}
-                        </dd>
-                      </div>
-                    </dl>
-                    <Link
-                      href={"/tutors#" + tutor.id}
-                      className="mt-5 inline-flex items-center justify-center rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-gray-50"
-                    >
-                      View Profile
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="mt-10">
-              <PrimaryLink href="/tutors">View All Tutors</PrimaryLink>
-            </div>
-          </div>
-        </Section>
-
-        <Section id="worldwide" className="border-t border-line">
-          <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:items-center">
-            <SectionHeading
-              eyebrow="Learning for Students Worldwide"
-              title="Quality Education Without Borders"
-              description="Wherever you are in the world, personalized learning is just a click away. Connect with dedicated tutors online, learn from the comfort of your home, and access education that fits your schedule, goals, and learning style."
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line">
-              <Image
-                src="/images/home-study.webp"
-                alt="A student using a tablet at home with schoolwork on the table"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </Section>
-
-        <Section id="testimonials" className="section-paper border-t border-line">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <SectionHeading
-              eyebrow="Testimonials"
-              title="Trusted by Students & Parents"
-              description="Real learning experiences, growing confidence, and progress that makes a difference."
-              center
-            />
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {testimonials.map((testimonial) => (
-                <figure
-                  key={testimonial.quote}
-                  className="surface-card p-6"
-                >
-                  <p className="text-lg leading-8 text-muted">
-                    “{testimonial.quote}”
-                  </p>
-                  <figcaption className="mt-6 border-t border-line pt-5">
-                    <p className="text-sm font-bold text-ink">
-                      {testimonial.name}
-                    </p>
-                    <p className="mt-1 text-sm text-gray-500">
-                      {testimonial.detail}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </Section>
-
-        <Section id="contact" className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8">
-            <div className="dark-callout grid lg:grid-cols-2">
-              <div className="p-8 sm:p-12">
-                <h2 className="text-3xl tracking-tight text-white sm:text-4xl">
-                  Ready to Make Learning Better?
-                </h2>
-                <p className="mt-5 text-lg leading-8 text-muted">
-                  Give yourself or your child the advantage of personalized
-                  one-to-one tutoring. Start with a trial session and experience a
-                  better way to learn.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/contact" className="site-button site-button--light">
-                    Book a Free Trial <ArrowIcon />
-                  </Link>
-                  <Link href="/tutors" className="site-button site-button--on-dark">
-                    Find Your Tutor
-                  </Link>
-                </div>
-              </div>
-              <div className="relative min-h-56 sm:min-h-72">
-                <Image
-                  src="/images/tablet-tutoring.webp"
-                  alt="A young student following a tutor’s lesson on a tablet"
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </Section>
-    </>
+        </div>
+      </section>
+      <HomeMotion />
+    </div>
   );
 }

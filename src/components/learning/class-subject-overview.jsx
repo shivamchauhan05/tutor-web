@@ -19,7 +19,7 @@ export default function ClassSubjectOverview({ entry, subject }) {
           { label: name },
         ]} />
         <h1 className="mt-8 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-4 text-xl font-semibold text-gray-900">{subject.focus}</p>
+        <p className="mt-4 text-xl font-semibold text-ink">{subject.focus}</p>
         <p className="mt-4 max-w-3xl leading-7 text-muted">
           {subject.introduction}
         </p>

@@ -75,7 +75,7 @@ export default function SiteHeader() {
 
         <div className="header-actions">
           <Link href="/login" className="header-login nav-trigger">Login</Link>
-          <Link href="/contact" className="site-button header-trial">
+          <Link href="/contact#enquiry" className="site-button header-trial">
             Book a Trial
             <span aria-hidden="true" className="header-trial-arrow">→</span>
           </Link>

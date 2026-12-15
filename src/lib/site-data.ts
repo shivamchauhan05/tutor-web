@@ -2,6 +2,7 @@ export const navigation = [
   { label: "Home", href: "/#top" },
   { label: "Tutors", href: "/tutors" },
   { label: "How It Works", href: "/how-it-works" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 

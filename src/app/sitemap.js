@@ -18,6 +18,7 @@ export default function sitemap() {
     "/contact",
     "/tutors",
     "/how-it-works",
+    "/blog",
     "/classes",
     "/subjects",
     "/regions",

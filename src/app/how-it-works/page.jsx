@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
         <ol className="grid gap-4 sm:grid-cols-2">
           {steps.map(({ title, detail, outcome }, index) => (
             <li key={title} className="surface-card p-6">
-              <span className="mb-4 grid size-9 place-items-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">
+              <span className="mb-4 grid size-9 place-items-center rounded-full bg-brand text-sm font-bold text-on-brand" aria-hidden="true">
                 {index + 1}
               </span>
               <h3 className="text-lg font-semibold text-ink">{title}</h3>
