@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import WhatsAppLink from "@/components/whatsapp-link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,9 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${studyAccent.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <div className="study-backdrop" aria-hidden="true" />
         <SiteHeader />
         <main className="site-main flex-1">{children}</main>
         <SiteFooter />
+        <WhatsAppLink />
       </body>
     </html>
   );

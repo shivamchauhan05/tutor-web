@@ -20,7 +20,7 @@ async function PostList() {
         const cover = imageUrl(post.image);
         return (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className={styles.card}>
+            <Link href={`/blog/${post.slug}`} className={`${styles.card} study-hover-card`}>
               {cover && <Image src={cover} alt="" width={640} height={360} unoptimized className={styles.cardImage} />}
               <div className={styles.cardBody}>
                 <p className={styles.meta}>{[post.category, post.readTime].filter(Boolean).join(" · ")}</p>

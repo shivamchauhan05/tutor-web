@@ -20,7 +20,7 @@ Set these variables in `.env.local` for local development or in the hosting envi
 | Variable | What it configures |
 | --- | --- |
 | `SITE_URL` | The public base URL used for the sitemap and canonical links. |
-| `THINKLY_CONTACT_EMAIL` | The inbox that receives trial and tuition enquiries. The form prepares a draft for the visitor to send. |
+| `THINKLY_CONTACT_EMAIL` | The inbox for trial and tuition enquiries. Defaults to `thinklytutor@gmail.com`. The form prepares an email draft for the visitor. |
 | `THINKLY_STUDENT_PORTAL_URL` | The optional HTTPS URL of the student portal. When unset, the login page directs families to their tutor’s lesson link and the contact page. |
 | `THINKLY_BLOG_API_URL` | Base URL of the ThinklyEdu blog API. Defaults to `http://localhost:5000` in development and the hosted Thinkly API in production. |
 

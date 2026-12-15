@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/contact-form";
 import { Breadcrumbs, FaqList, LearningSection } from "@/components/learning/learning-sections";
-import { supportEmail } from "@/lib/contact";
+import { supportEmail, whatsAppNumber, whatsAppUrl } from "@/lib/contact";
 import { buildPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = buildPageMetadata({
@@ -57,7 +57,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="enquiry" aria-labelledby="enquiry-title" className="py-12 sm:py-16">
+      <section id="enquiry" aria-labelledby="enquiry-title" className="lesson-sheet py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-8 lg:grid-cols-[1.65fr_1fr] lg:gap-12">
           <div>
             <h2 id="enquiry-title" className="text-3xl text-ink sm:text-4xl">Trial and tuition enquiries</h2>
@@ -78,14 +78,13 @@ export default function ContactPage() {
               </ol>
               <Link href="/tutors" className="mt-4 inline-block text-sm font-semibold text-brand underline underline-offset-4">Browse tutor profiles</Link>
             </div>
-            {supportEmail && (
-              <div className="surface-card p-6">
-                <h3 className="text-lg font-semibold text-ink">Email us directly</h3>
-                <a href={`mailto:${supportEmail}`} className="mt-3 inline-block break-all text-sm font-medium text-brand underline underline-offset-4">
-                  {supportEmail}
-                </a>
-              </div>
-            )}
+            <div className="surface-card p-6">
+              <h3 className="text-lg font-semibold text-ink">Email or WhatsApp</h3>
+              <ul className="mt-3 grid gap-2 text-sm font-medium text-brand">
+                <li><a href={`mailto:${supportEmail}`} className="break-all underline underline-offset-4">{supportEmail}</a></li>
+                <li><a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">WhatsApp {whatsAppNumber}</a></li>
+              </ul>
+            </div>
             <div className="surface-card p-6">
               <h3 className="text-lg font-semibold text-ink">Families outside India</h3>
               <p className="mt-3 text-sm leading-7 text-muted">

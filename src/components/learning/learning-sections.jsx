@@ -72,7 +72,7 @@ export function FaqList({ faqs }) {
 
 export function TrialCallout({ title, children }) {
   return (
-    <section aria-labelledby="book-trial" className="border-t border-line px-6 py-12 sm:px-8 sm:py-16">
+    <section aria-labelledby="book-trial" className="trial-section px-6 py-12 sm:px-8 sm:py-16">
       <div className="dark-callout mx-auto max-w-7xl p-6 sm:p-10">
         <h2 id="book-trial" className="text-2xl font-bold tracking-tight sm:text-3xl">
           {title}

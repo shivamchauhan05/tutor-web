@@ -75,7 +75,7 @@ export default function ClassOverview({ entry }) {
               <h1 id="class-title" className="text-4xl font-bold tracking-tight sm:text-5xl">
                 {label} Online Tutoring
               </h1>
-              <p className="mt-4 text-xl font-semibold text-gray-900">{focus}</p>
+              <p className="mt-4 text-xl font-semibold text-ink">{focus}</p>
               <p className="mt-4 max-w-xl text-lg leading-8 text-muted">{description}</p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <TrialLink />

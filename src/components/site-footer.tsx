@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { supportEmail } from "@/lib/contact";
+import { supportEmail, whatsAppUrl } from "@/lib/contact";
 import { regionLinks } from "@/lib/regions/catalog";
 import { classLinks, navigation, subjectHrefs } from "@/lib/site-data";
 
@@ -86,11 +86,14 @@ export default function SiteFooter() {
       <div className="footer-bottom">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 text-xs sm:px-8 sm:text-sm">
           <p>© Thinkly Tutor. All rights reserved.</p>
-          {supportEmail && (
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
             <a href={`mailto:${supportEmail}`} className="break-all underline-offset-4 hover:underline">
               {supportEmail}
             </a>
-          )}
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </footer>

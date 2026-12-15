@@ -57,8 +57,8 @@ export default function Home() {
       <section id="top" className={styles.hero} aria-labelledby="home-title">
         <div className={`${styles.shell} ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.label}><span className={styles.liveDot} aria-hidden="true" /> Live online lessons</p>
-            <h1 id="home-title" className={styles.heroTitle}>One-to-one tutoring. <em>Learning that clicks.</em></h1>
+            <p className={styles.label}><span className={styles.liveDot} aria-hidden="true" /> Live one-to-one tutoring</p>
+            <h1 id="home-title" className={styles.heroTitle}>Big ideas. <em>Small steps.</em></h1>
             <p className={styles.heroDescription}>
               Work with a dedicated tutor who adapts each lesson to your schoolwork, your goals and the way you learn.
             </p>
@@ -104,7 +104,7 @@ export default function Home() {
 
           <div className={styles.subjectGrid}>
             {featuredSubjects.map(({ name, summary, theme }) => (
-              <Link href={subjectHrefs[name]} className={styles.subjectTile} data-tone={theme} key={name}>
+              <Link href={subjectHrefs[name]} className={`${styles.subjectTile} study-hover-card`} data-tone={theme} key={name}>
                 <div className={styles.tileTop}><SubjectSymbol name={name} /><Arrow /></div>
                 <div><h3>{name}</h3><p>{summary}</p></div>
               </Link>
@@ -175,7 +175,7 @@ export default function Home() {
           </div>
           <div className={styles.tutorGrid}>
             {tutors.map((tutor) => (
-              <article key={tutor.id} className={styles.tutorCard}>
+              <article key={tutor.id} className={`${styles.tutorCard} study-hover-card`}>
                 <span className={styles.tutorInitials} aria-hidden="true">{tutor.name.split(" ").map((part) => part[0]).join("")}</span>
                 <p className={styles.tutorSubject}>{tutor.subject}</p>
                 <h3>{tutor.name}</h3>
@@ -194,7 +194,7 @@ export default function Home() {
           <h2 id="testimonials-title" className={styles.sectionTitle}>What families say about their lessons.</h2>
           <div className={styles.voices}>
             {testimonials.map(({ quote, name, detail }) => (
-              <figure key={quote}>
+              <figure className="study-hover-card" key={quote}>
                 <span aria-hidden="true" className={styles.quoteMark}>“</span>
                 <blockquote>{quote}</blockquote>
                 <figcaption><strong>{name}</strong><span>{detail}</span></figcaption>
@@ -212,8 +212,8 @@ export default function Home() {
               <p>Tell us what you want to work on and when you’re free. We’ll help you plan a one-to-one trial in your local time.</p>
             </div>
             <div className={styles.actions}>
-              <Link href="/contact#enquiry" className="site-button site-button--light">Book a free trial <Arrow /></Link>
-              <Link href="/regions" className="site-button site-button--on-dark">Find your region</Link>
+              <Link href="/contact#enquiry" className="site-button">Book a free trial <Arrow /></Link>
+              <Link href="/regions" className="site-button site-button--secondary">Find your region</Link>
             </div>
           </div>
         </div>

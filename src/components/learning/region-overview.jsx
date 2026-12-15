@@ -65,7 +65,7 @@ export default function RegionOverview({ region }) {
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {region.steps.map(({ title, detail }, index) => (
             <li key={title} className="surface-card p-5">
-              <span aria-hidden="true" className="mb-4 grid size-9 place-items-center rounded-full bg-brand text-sm font-bold text-white">
+              <span aria-hidden="true" className="mb-4 grid size-9 place-items-center rounded-full bg-brand text-sm font-bold text-on-brand">
                 {index + 1}
               </span>
               <h3 className="font-semibold text-ink">{title}</h3>
